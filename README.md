@@ -13,6 +13,8 @@ Use Node.js, npm, Yarn Classic, and Python in the same build environment. The im
 
 The 32-bit ARM build uses the maintained Node.js 22 Docker Official Image. Node.js 22 is scheduled to reach end of life on April 30, 2027. Plan to move ARM builds to `linux/arm64` before then. [Node.js image platforms](https://github.com/nodejs/docker-node/blob/main/versions.json) · [Node.js release schedule](https://github.com/nodejs/Release/blob/main/schedule.json)
 
+The image keeps npm 11.21.3 on Node.js 24 and npm 10.9.9 on Node.js 22. Both bundles use the SHA-512-verified tar 8.1.2 package and version-specific archive API patches. The patches can be removed separately when the official images for each Node.js line include npm with tar 8 support. [Upstream tar advisory](https://github.com/advisories/GHSA-7c32-79xj-j3jp)
+
 ## Use the image
 
 ```sh
@@ -33,9 +35,10 @@ From the cloned repository:
 ```sh
 docker buildx build --load -t nodejs-python:local .
 docker run --rm nodejs-python:local bash -ec 'node --version; npm --version; yarn --version; python --version; python -m venv /tmp/venv; /tmp/venv/bin/python -m pip --version'
+docker run --rm --network none -i nodejs-python:local sh < .github/scripts/npm-archive-smoke.sh
 ```
 
-Set `--platform linux/arm/v7` on both commands to verify the 32-bit ARM image on a machine configured for that architecture or emulation.
+Set `--platform linux/arm/v7` on the build and run commands to verify the 32-bit ARM image on a machine configured for that architecture or emulation.
 
 ## Publishing
 

@@ -96,6 +96,10 @@ jobs:
           virtualenv --no-download /tmp/virtualenv
           /tmp/virtualenv/bin/python -m pip --version
           SH
+      - name: Smoke-test npm package archives
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: docker run --rm --network none --platform "$PLATFORM" -i nodejs-python:smoke sh < .github/scripts/npm-archive-smoke.sh
 
   publish:
     needs: validate
