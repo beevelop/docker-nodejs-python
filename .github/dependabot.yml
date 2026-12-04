@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ['*']
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # Node major versions are selected for each supported platform.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+    groups:
+      docker:
+        patterns: ['*']
