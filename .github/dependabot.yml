@@ -4,6 +4,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    assignees:
+      - "beevelop"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
     groups:
       github-actions:
         patterns: ['*']
@@ -11,6 +16,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    assignees:
+      - "beevelop"
+    commit-message:
+      prefix: "build"
+      include: "scope"
     ignore:
       # Node major versions are selected for each supported platform.
       - dependency-name: node
