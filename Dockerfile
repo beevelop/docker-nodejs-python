@@ -6,7 +6,7 @@ FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858
 FROM node-24 AS node-amd64
 FROM node-24 AS node-arm64
 # Use Node 22 Bookworm where the official Node 24 images omit arm/v7.
-FROM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS node-arm
+FROM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS node-arm
 
 FROM node-${TARGETARCH} AS runtime
 
